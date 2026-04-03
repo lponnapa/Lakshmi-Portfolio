@@ -1,0 +1,428 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  #lkp-root{font-family:'Inter',sans-serif;background:#0b0f1a;color:#e2e8f0;min-height:100vh;overflow-x:hidden}
+  .lkp-nav{position:sticky;top:0;z-index:100;background:rgba(11,15,26,0.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(59,130,246,0.15);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+  .lkp-nav-brand{font-weight:600;font-size:15px;color:#60a5fa;letter-spacing:0.02em}
+  .lkp-nav-links{display:flex;gap:1.5rem;list-style:none}
+  .lkp-nav-links a{font-size:12px;color:#94a3b8;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s}
+  .lkp-nav-links a:hover{color:#60a5fa}
+  .lkp-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:6px;border:1px solid #3b82f6;background:rgba(59,130,246,0.12);color:#60a5fa;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;text-decoration:none;letter-spacing:0.04em}
+  .lkp-btn:hover{background:rgba(59,130,246,0.22);border-color:#60a5fa}
+
+  .hero{padding:5rem 2rem 3.5rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:4rem;align-items:center}
+  .hero-eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3b82f6;margin-bottom:1rem;font-weight:500}
+  .hero-headline{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;line-height:1.15;color:#f1f5f9;margin-bottom:1.2rem;letter-spacing:-0.02em}
+  .hero-headline span{color:#3b82f6}
+  .hero-sub{font-size:15px;line-height:1.75;color:#94a3b8;max-width:540px;margin-bottom:2rem}
+  .hero-cta{display:flex;gap:0.75rem;flex-wrap:wrap}
+  .btn-primary{padding:10px 22px;border-radius:7px;border:none;background:#3b82f6;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.02em}
+  .btn-primary:hover{background:#2563eb;transform:translateY(-1px)}
+  .btn-outline{padding:10px 22px;border-radius:7px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#94a3b8;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s}
+  .btn-outline:hover{border-color:#60a5fa;color:#60a5fa}
+  .hero-card{background:rgba(15,23,42,0.8);border:1px solid rgba(59,130,246,0.2);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+  .hero-card-row{display:flex;align-items:center;gap:10px;padding:0.7rem;border-radius:8px;background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.1)}
+  .hero-card-icon{width:34px;height:34px;border-radius:7px;background:rgba(59,130,246,0.18);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .hero-card-label{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:0.08em}
+  .hero-card-val{font-size:14px;font-weight:600;color:#e2e8f0;margin-top:1px}
+  .hero-avail{display:flex;align-items:center;gap:6px;font-size:12px;color:#22c55e;margin-top:0.5rem}
+  .hero-avail-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+  .metrics-bar{background:rgba(15,23,42,0.7);border-top:1px solid rgba(59,130,246,0.12);border-bottom:1px solid rgba(59,130,246,0.12);padding:1.5rem 2rem}
+  .metrics-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .metric-item{text-align:center;padding:1rem;border-right:1px solid rgba(59,130,246,0.1)}
+  .metric-item:last-child{border-right:none}
+  .metric-num{font-size:28px;font-weight:700;color:#60a5fa;letter-spacing:-0.03em;line-height:1}
+  .metric-label{font-size:11px;color:#64748b;margin-top:5px;text-transform:uppercase;letter-spacing:0.07em}
+
+  section{padding:3.5rem 2rem;max-width:1100px;margin:0 auto}
+  .section-header{margin-bottom:2rem}
+  .section-tag{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3b82f6;font-weight:500;margin-bottom:0.5rem}
+  .section-title{font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:700;color:#f1f5f9;letter-spacing:-0.02em}
+  .section-title span{color:#3b82f6}
+
+  .expertise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .exp-card{background:rgba(15,23,42,0.6);border:1px solid rgba(59,130,246,0.15);border-radius:12px;padding:1.5rem;transition:all 0.25s;cursor:default;position:relative;overflow:hidden}
+  .exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);opacity:0;transition:opacity 0.25s}
+  .exp-card:hover{border-color:rgba(59,130,246,0.4);background:rgba(15,23,42,0.9);transform:translateY(-2px)}
+  .exp-card:hover::before{opacity:1}
+  .exp-card-icon{width:42px;height:42px;border-radius:9px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.25);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1rem}
+  .exp-card h3{font-size:14px;font-weight:600;color:#e2e8f0;margin-bottom:0.5rem}
+  .exp-card p{font-size:13px;line-height:1.65;color:#64748b}
+  .exp-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.9rem}
+  .exp-tag{font-size:10px;padding:3px 9px;border-radius:20px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:#60a5fa;letter-spacing:0.04em;font-weight:500}
+
+  .timeline{position:relative;padding-left:1.5rem}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,#3b82f6,rgba(59,130,246,0.1))}
+  .tl-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem}
+  .tl-dot{position:absolute;left:-2.1rem;top:4px;width:12px;height:12px;border-radius:50%;background:#3b82f6;border:2px solid #0b0f1a;box-shadow:0 0 0 3px rgba(59,130,246,0.2)}
+  .tl-company{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#3b82f6;font-weight:600;margin-bottom:3px}
+  .tl-role{font-size:16px;font-weight:600;color:#f1f5f9;margin-bottom:3px}
+  .tl-period{font-size:12px;color:#475569;margin-bottom:1rem}
+  .tl-bullets{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .tl-bullets li{font-size:13px;line-height:1.65;color:#94a3b8;padding-left:1rem;position:relative}
+  .tl-bullets li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#3b82f6;opacity:0.7}
+  .tl-highlights{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.9rem}
+  .tl-hl{font-size:11px;padding:3px 10px;border-radius:5px;font-weight:600}
+  .tl-hl-blue{background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.2)}
+  .tl-hl-purple{background:rgba(139,92,246,0.1);color:#a78bfa;border:1px solid rgba(139,92,246,0.2)}
+  .tl-hl-teal{background:rgba(20,184,166,0.1);color:#2dd4bf;border:1px solid rgba(20,184,166,0.2)}
+
+  .toolkit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .tk-group{background:rgba(15,23,42,0.6);border:1px solid rgba(59,130,246,0.12);border-radius:12px;padding:1.25rem}
+  .tk-group-title{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#3b82f6;font-weight:600;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:1px solid rgba(59,130,246,0.1)}
+  .tk-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .tk-chip{font-size:11px;padding:4px 10px;border-radius:5px;background:rgba(30,41,59,0.8);border:1px solid rgba(148,163,184,0.12);color:#94a3b8;letter-spacing:0.03em;transition:all 0.2s}
+  .tk-chip:hover{border-color:rgba(59,130,246,0.3);color:#60a5fa}
+
+  .contact-section{background:rgba(15,23,42,0.5);border:1px solid rgba(59,130,246,0.15);border-radius:14px;padding:2rem;margin:0 2rem 3rem;max-width:1100px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .contact-title{font-size:1.4rem;font-weight:700;color:#f1f5f9;margin-bottom:0.5rem;letter-spacing:-0.02em}
+  .contact-sub{font-size:14px;color:#64748b;line-height:1.65}
+  .contact-items{display:flex;flex-direction:column;gap:0.9rem}
+  .contact-item{display:flex;align-items:center;gap:10px}
+  .contact-item-icon{width:32px;height:32px;border-radius:7px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+  .contact-item-label{font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:0.08em}
+  .contact-item-val{font-size:13px;color:#94a3b8}
+  .contact-item-val a{color:#60a5fa;text-decoration:none}
+  .contact-item-val a:hover{text-decoration:underline}
+
+  footer{border-top:1px solid rgba(59,130,246,0.1);padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+  .footer-copy{font-size:12px;color:#334155}
+  .footer-build{font-size:11px;color:#334155;letter-spacing:0.06em}
+
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr;gap:2rem}
+    .hero-card{display:none}
+    .metrics-inner{grid-template-columns:repeat(2,1fr)}
+    .metric-item:nth-child(2){border-right:none}
+    .expertise-grid,.toolkit-grid{grid-template-columns:1fr}
+    .contact-section{grid-template-columns:1fr}
+    footer{flex-direction:column;gap:0.5rem;text-align:center}
+    .lkp-nav-links{display:none}
+  }
+</style>
+
+<div id="lkp-root">
+
+  <nav class="lkp-nav">
+    <span class="lkp-nav-brand">Lakshmi Kiran Ponnapalli</span>
+    <ul class="lkp-nav-links">
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:lponnapa@gmail.com?subject=Resume Request" class="lkp-btn">
+      ↓ Download Resume
+    </a>
+  </nav>
+
+  <div class="hero" id="home">
+    <div>
+      <p class="hero-eyebrow">Senior Technical Delivery Leader · Atlassian Platform Architect</p>
+      <h1 class="hero-headline">Optimizing Global SDLC through <span>AI-Powered</span> Intelligence.</h1>
+      <p class="hero-sub">15+ years leading mission-critical delivery for Visa and Bank of America. Specialized in Atlassian governance for 12,000+ users across regulated FinTech environments.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+        <button class="btn-outline" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">View Experience</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-row">
+        <div class="hero-card-icon">🏦</div>
+        <div>
+          <div class="hero-card-label">Current Role</div>
+          <div class="hero-card-val">Bank of America — Chicago, IL</div>
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">📍</div>
+        <div>
+          <div class="hero-card-label">Location</div>
+          <div class="hero-card-val">Leander, TX · Open to Remote</div>
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">📧</div>
+        <div>
+          <div class="hero-card-label">Email</div>
+          <div class="hero-card-val">lponnapa@gmail.com</div>
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">🎓</div>
+        <div>
+          <div class="hero-card-label">Education</div>
+          <div class="hero-card-val">BCA · Andhra University, 2003</div>
+        </div>
+      </div>
+      <div class="hero-avail">
+        <span class="hero-avail-dot"></span>
+        Open to senior leadership opportunities
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-bar">
+    <div class="metrics-inner">
+      <div class="metric-item">
+        <div class="metric-num">15+</div>
+        <div class="metric-label">Years Experience</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">18%</div>
+        <div class="metric-label">On-Time Delivery ↑</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">12k+</div>
+        <div class="metric-label">User Platform Governed</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">99.99%</div>
+        <div class="metric-label">Platform Availability</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="expertise">
+    <div class="section-header">
+      <p class="section-tag">Core Domains</p>
+      <h2 class="section-title">Areas of <span>Deep Expertise</span></h2>
+    </div>
+    <div class="expertise-grid">
+      <div class="exp-card">
+        <div class="exp-card-icon">⚙️</div>
+        <h3>Engineering Delivery Leadership</h3>
+        <p>End-to-end SDLC ownership for mission-critical platforms. Led cross-functional teams of 50+ engineers across design, development, testing, and global deployment for financial systems processing millions of daily transactions.</p>
+        <div class="exp-card-tags">
+          <span class="exp-tag">SDLC</span><span class="exp-tag">SAFe / Agile</span><span class="exp-tag">PMO Governance</span><span class="exp-tag">CAB Reviews</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🧩</div>
+        <h3>Atlassian Ecosystem Architecture</h3>
+        <p>10+ years architecting enterprise Jira Cloud and Data Center platforms supporting 12,000+ global users. Zero-downtime migrations, ScriptRunner automation, and governance frameworks reducing configuration debt by 40%.</p>
+        <div class="exp-card-tags">
+          <span class="exp-tag">Jira Cloud</span><span class="exp-tag">JSM</span><span class="exp-tag">ScriptRunner</span><span class="exp-tag">Confluence</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🤖</div>
+        <h3>AI-Powered Predictive Analytics</h3>
+        <p>Built AI-driven delivery dashboards with predictive risk scoring, automated reporting, and defect trend analysis — reducing post-release incidents by 20% and cutting manual reporting effort by 35%.</p>
+        <div class="exp-card-tags">
+          <span class="exp-tag">Predictive Analytics</span><span class="exp-tag">AI Dashboards</span><span class="exp-tag">Splunk</span><span class="exp-tag">Automation</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🏛️</div>
+        <h3>Regulated FinTech Compliance</h3>
+        <p>Embedded PCI-DSS, privacy, and security governance into release workflows, maintaining 100% audit readiness across quarterly assessments for global payment platforms at Visa and Bank of America.</p>
+        <div class="exp-card-tags">
+          <span class="exp-tag">PCI-DSS</span><span class="exp-tag">RBAC</span><span class="exp-tag">Audit Readiness</span><span class="exp-tag">Risk Mgmt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-header">
+      <p class="section-tag">Career Trajectory</p>
+      <h2 class="section-title">15 Years of <span>Enterprise Impact</span></h2>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-company">Bank of America · Insight Global</p>
+        <h3 class="tl-role">Senior Technical Delivery Consultant & Jira/JSM Administrator</h3>
+        <p class="tl-period">September 2025 — Present · Chicago, IL</p>
+        <ul class="tl-bullets">
+          <li>Lead Delivery Manager for multi-stream enterprise transformation programs; improved on-time delivery by <strong style="color:#e2e8f0">18%</strong> across concurrent modernization initiatives.</li>
+          <li>Architected enterprise Jira/JSM platform strategy for <strong style="color:#e2e8f0">12,000+ users</strong>, standardizing governance and increasing platform consistency by 35%.</li>
+          <li>Deployed AI-powered delivery dashboards with predictive trend analysis to forecast schedule risks and resource bottlenecks across 40+ person teams.</li>
+          <li>Served as primary change lead for multiple simultaneous software transformations — developed adoption plans, communications, training, and readiness metrics.</li>
+          <li>Reduced production-critical defects by <strong style="color:#e2e8f0">22%</strong> through early risk identification and structured remediation planning.</li>
+          <li>Integrated Jira with ServiceNow and DevOps toolchains; reduced cross-system handoff delays by 25% and eliminated 25% of manual reconciliation processes.</li>
+        </ul>
+        <div class="tl-highlights">
+          <span class="tl-hl tl-hl-blue">Delivery Leadership</span>
+          <span class="tl-hl tl-hl-purple">Jira/JSM Architecture</span>
+          <span class="tl-hl tl-hl-teal">AI Dashboards</span>
+          <span class="tl-hl tl-hl-blue">Change Management</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,0.2)"></div>
+        <p class="tl-company" style="color:#a78bfa">Visa Inc. / CyberSource Corporation</p>
+        <h3 class="tl-role">Staff Software Engineer / Engineering Project & Release Manager</h3>
+        <p class="tl-period">August 2012 — March 2025 · Austin, TX · 13-Year Tenure</p>
+        <ul class="tl-bullets">
+          <li>Led full lifecycle delivery of Java-based distributed systems for <strong style="color:#e2e8f0">Visa Checkout, Tokenization, and CyberSource</strong> — processing millions of transactions daily at 99.99% availability.</li>
+          <li>Directed <strong style="color:#e2e8f0">50+ cross-functional engineers</strong> across microservices-based payment platforms; managed release governance, CAB reviews, and Go/No-Go decisions improving release success by 25%.</li>
+          <li>Architected enterprise Jira platform for <strong style="color:#e2e8f0">12,000+ global users</strong> across 250+ projects; led Cloud & Data Center migrations with zero unplanned downtime.</li>
+          <li>Championed CI/CD adoption (Jenkins, Git), accelerating deployment frequency by <strong style="color:#e2e8f0">40%</strong> while maintaining PCI/audit compliance across quarterly assessments.</li>
+          <li>Developed ScriptRunner (Groovy) automations saving <strong style="color:#e2e8f0">1,200+ administrative hours annually</strong>; reduced configuration debt by 40%.</li>
+          <li>Introduced AI-based defect trend analysis and release risk scoring; reduced post-release incidents by 20% and automated reporting saving 35% of manual effort.</li>
+        </ul>
+        <div class="tl-highlights">
+          <span class="tl-hl tl-hl-purple">Global Payments</span>
+          <span class="tl-hl tl-hl-blue">50+ Eng Team</span>
+          <span class="tl-hl tl-hl-teal">13-Year Tenure</span>
+          <span class="tl-hl tl-hl-purple">Release Engineering</span>
+          <span class="tl-hl tl-hl-blue">Platform Architecture</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#475569;box-shadow:0 0 0 3px rgba(71,85,105,0.2)"></div>
+        <p class="tl-company" style="color:#64748b">SMCI · Client: Bank of America</p>
+        <h3 class="tl-role">Software Developer</h3>
+        <p class="tl-period">August 2010 — August 2012 · Los Angeles, CA</p>
+        <ul class="tl-bullets">
+          <li>Developed Java-based middleware services for high-volume financial transaction systems; built RESTful APIs reducing batch processing times by 15%.</li>
+          <li>Maintained zero audit findings across all release cycles through rigorous regulatory and compliance validation.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="section-header">
+      <p class="section-tag">Technical Arsenal</p>
+      <h2 class="section-title">Skills & <span>Technology Toolkit</span></h2>
+    </div>
+    <div class="toolkit-grid">
+      <div class="tk-group">
+        <div class="tk-group-title">Leadership & Governance</div>
+        <div class="tk-chips">
+          <span class="tk-chip">SDLC End-to-End</span>
+          <span class="tk-chip">Agile / SAFe / Scrum</span>
+          <span class="tk-chip">Change Management</span>
+          <span class="tk-chip">PMO Governance</span>
+          <span class="tk-chip">Risk Management</span>
+          <span class="tk-chip">Stakeholder Engagement</span>
+          <span class="tk-chip">CAB Reviews</span>
+          <span class="tk-chip">WBS & Scheduling</span>
+          <span class="tk-chip">PCI-DSS Compliance</span>
+          <span class="tk-chip">RBAC & Audit Readiness</span>
+        </div>
+      </div>
+      <div class="tk-group">
+        <div class="tk-group-title">Atlassian Suite</div>
+        <div class="tk-chips">
+          <span class="tk-chip">Jira Cloud</span>
+          <span class="tk-chip">Jira Data Center</span>
+          <span class="tk-chip">Jira Service Management</span>
+          <span class="tk-chip">Confluence</span>
+          <span class="tk-chip">ScriptRunner</span>
+          <span class="tk-chip">Structure App</span>
+          <span class="tk-chip">Advanced JQL</span>
+          <span class="tk-chip">Jira REST APIs</span>
+          <span class="tk-chip">Automation Rules</span>
+          <span class="tk-chip">Marketplace Governance</span>
+        </div>
+      </div>
+      <div class="tk-group">
+        <div class="tk-group-title">DevOps & CI/CD</div>
+        <div class="tk-chips">
+          <span class="tk-chip">Jenkins</span>
+          <span class="tk-chip">Git</span>
+          <span class="tk-chip">Docker</span>
+          <span class="tk-chip">Kubernetes</span>
+          <span class="tk-chip">AWS</span>
+          <span class="tk-chip">Splunk</span>
+          <span class="tk-chip">Prometheus</span>
+          <span class="tk-chip">Grafana</span>
+          <span class="tk-chip">ServiceNow</span>
+          <span class="tk-chip">Linux Systems</span>
+        </div>
+      </div>
+      <div class="tk-group">
+        <div class="tk-group-title">Languages & Scripting</div>
+        <div class="tk-chips">
+          <span class="tk-chip">Java</span>
+          <span class="tk-chip">Python</span>
+          <span class="tk-chip">Groovy</span>
+          <span class="tk-chip">Bash</span>
+          <span class="tk-chip">REST APIs</span>
+          <span class="tk-chip">Webhooks</span>
+          <span class="tk-chip">SQL</span>
+          <span class="tk-chip">Microservices</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact-section" id="contact">
+    <div>
+      <h2 class="contact-title">Ready to drive your next transformation.</h2>
+      <p class="contact-sub">Available for senior engineering leadership, delivery management, Atlassian platform architecture, and strategic transformation roles. Open to hybrid and remote opportunities.</p>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">✉</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val"><a href="mailto:lponnapa@gmail.com">lponnapa@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-val">+1 (818) 620-4908</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-val">Leander, TX · Chicago / Remote</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">in</div>
+        <div>
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-val"><a href="https://linkedin.com/in/lakshmi-kiran-ponnapalli" target="_blank">linkedin.com/in/lakshmi-kiran-ponnapalli</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-copy">© 2025 Lakshmi Kiran Ponnapalli · All rights reserved</span>
+    <span class="footer-build">Senior Technical Delivery Leader · Atlassian Platform Architect</span>
+  </footer>
+
+</div>
+
+<script>
+  const revealEls = document.querySelectorAll('.exp-card,.tl-item,.tk-group,.metric-item');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.opacity='1';
+        e.target.style.transform='none';
+      }
+    });
+  },{threshold:0.12});
+  revealEls.forEach(el=>{
+    el.style.opacity='0';
+    el.style.transform='translateY(18px)';
+    el.style.transition='opacity 0.55s ease, transform 0.55s ease';
+    obs.observe(el);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+</script>
